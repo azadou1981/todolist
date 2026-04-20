@@ -18,6 +18,13 @@
         {% endif %}
     </head>
     <body>
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="{{ path('task_index') }}">Categories</a></li>
+                    <li><a href="{{ path('category_index') }}">Tâches</a></li>
+                </ul>
+            </nav>
         {% block body %}{% endblock %}
     </body>
 </html>
