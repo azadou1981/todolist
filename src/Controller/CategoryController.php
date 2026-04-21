@@ -40,10 +40,31 @@ final class CategoryController extends AbstractController
     }
     } 
 
-    #[Route('/categories/{id}', name: 'category_show')]
-    public function show($id, CategoryRepository $repo ): Response {
-        return $this->render('category/show.html.twig', [
-            'category' => $repo->find($id)
+  #[Route('/categories/{id}', name: 'category_show')]
+    public function show(CategoryRepository $repoCategory, $id){
+
+    return $this->render('category/show.html.twig', [
+            'category' => $repoCategory->find($id),
+            // 'category' => $cat;    Category $cat en param de show() = raccourci pour id
+        ]);
+
+    }
+
+     #[Route('/categories/{id}/edit', name: 'category_edit')]
+    public function edit(Category $cat, Request $request, EntityManagerInterface $em): Response{
+        $form = $this->createForm(CategoryType::class, $cat);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+            return $this->redirectToRoute('category_show', ['id' => $cat->getId()]);
+        }
+
+
+
+        return $this->render('category/edit.html.twig', [
+            'form' => $form
         ]);
     }
+
 }
