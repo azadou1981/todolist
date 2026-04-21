@@ -3,18 +3,35 @@
 {% block title %}Liste des tâches{% endblock %}
 
 {% block body %}
-
-    <h1>Toutes les tâches</h1>
-    {{form(form)}}
-    
-
-    {% for task in tasks %}
-        <div>
-            <h2> {{task.title}} </h2>
-            <p>Fait : {{task.isDone ? 'Oui' : 'Non'}}</p>
-            <p>Créé le {{task.createdAt|date('d/m/Y H:i:s')}} </p>
+    <div class="container">
+        <h1>✅ Toutes les tâches</h1>
+        
+        <div class="card">
+            <h2 style="margin-top: 0;">🔍 Filtrer les tâches</h2>
+            {{ form(form) }}
         </div>
-        <hr>
-    {% endfor %}
 
+        {% if tasks is not empty %}
+            <div class="tasks-list">
+                {% for task in tasks %}
+                    <div class="task-item">
+                        <h2>{{ task.title }}</h2>
+                        <div class="task-meta">
+                            <div>
+                                <span class="task-status {% if task.isDone %}done{% else %}pending{% endif %}">
+                                    {% if task.isDone %}✓ Complétée{% else %}⏳ En attente{% endif %}
+                                </span>
+                            </div>
+                            <div class="task-created">📅 {{ task.createdAt|date('d/m/Y à H:i') }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>Aucune tâche trouvée</p>
+                <p class="text-muted">Toutes vos tâches sont terminées ! 🎉</p>
+            </div>
+        {% endif %}
+    </div>
 {% endblock %}

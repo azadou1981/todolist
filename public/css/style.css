@@ -1,0 +1,105 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial;
+    background: #f0f0f0;
+}
+
+header {
+    background: #333;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+    height: 60px;
+}
+
+header nav li {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+}
+
+body > header + * {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+form div {
+    margin: 15px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+}
+
+button, input[type="submit"] {
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+a.danger-btn {
+    background: #dc2626;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.categories-list, .tasks-list {
+    list-style: none;
+    padding: 0;
+}
+
+.categories-list li, .tasks-list li {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.task-status.done {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.task-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
