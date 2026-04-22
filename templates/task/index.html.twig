@@ -1,37 +1,60 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste des tâches{% endblock %}
+{% block title %}Liste de tâches !
+{% endblock %}
 
 {% block body %}
-    <div class="container">
-        <h1>✅ Toutes les tâches</h1>
-        
-        <div class="card">
-            <h2 style="margin-top: 0;">🔍 Filtrer les tâches</h2>
-            {{ form(form) }}
-        </div>
+	<style>
+		.example-wrapper {
+			margin: 1em auto;
+			max-width: 800px;
+			width: 95%;
+			font: 18px / 1.5 sans-serif;
+		}
+		.example-wrapper code {
+			background: #F5F5F5;
+			padding: 2px 6px;
+		}
+	</style>
 
-        {% if tasks is not empty %}
-            <div class="tasks-list">
-                {% for task in tasks %}
-                    <div class="task-item">
-                        <h2>{{ task.title }}</h2>
-                        <div class="task-meta">
-                            <div>
-                                <span class="task-status {% if task.isDone %}done{% else %}pending{% endif %}">
-                                    {% if task.isDone %}✓ Complétée{% else %}⏳ En attente{% endif %}
-                                </span>
-                            </div>
-                            <div class="task-created">📅 {{ task.createdAt|date('d/m/Y à H:i') }}</div>
-                        </div>
-                    </div>
-                {% endfor %}
+
+	<h1>Toutes les tâches</h1>
+	{{form(form)}}
+
+
+		{% for task in tasks %}
+
+			<div class="container">
+            <div>
+            <div class="d-flex align-items-start gap-5">
+				<h2>
+					Tâche :
+					{{task.title}}
+                    </h2>
+                    <form action="{{path('task_delete')}}"
+                     method="POST"
+                     onsubmit="return confirm('supprumer la tâche ?')">
+                     <input type="hidden" name="Id" value="{{ task.id }}">
+                        <button class="btn btn-danger"><i class="bi bi-trash"></i></button>
+                    </form>
             </div>
-        {% else %}
-            <div class="empty-state">
-                <p>Aucune tâche trouvée</p>
-                <p class="text-muted">Toutes vos tâches sont terminées ! 🎉</p>
-            </div>
-        {% endif %}
-    </div>
-{% endblock %}
+                </div>
+				<form action="{{ path('task_complete') }}" method="POST">
+					<input type="hidden" name="Id" value="{{ task.id }}">
+					<label for="">
+						Fait
+						<input type="checkbox" onchange="submit()" {{ task.isDone ? 'checked' : '' }}>
+					</label>
+
+				</form>
+
+				{# <p> Fait : {{task.isDone ? 'Tâche faite : <input type ="checkbox" checked >': 'Tâche à faire :<input type ="checkbox" value = "!isDone">'}}</p> #}
+
+				<small>Crée le :
+					{{task.createdAt | date('d/m/Y H:i:s')}}</small>
+				<hr>
+			</div>
+		{% endfor %}
+
+
+	{% endblock %}

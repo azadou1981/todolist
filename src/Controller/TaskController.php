@@ -47,4 +47,39 @@ final class TaskController extends AbstractController
 
         ]);
     }
+
+
+    #[Route('/task/complete', name: 'task_complete')]
+    public function complete(Request $request, TaskRepository $repo, EntityManagerInterface $em ): Response{
+
+        $id = $request->getPayload()->get('Id');
+       
+        $task = $repo->find($id);
+
+        if($task == null){
+            throw $this->createNotFoundException("tâche non trouvée");
+        }
+
+
+        $task->setIsDone(!$task->isDone());
+        $em->flush();
+        return $this->redirectToRoute('task_index');
+
+    }
+
+    #[Route('/task/delete', name: 'task_delete')]
+    public function delete(Request $request, TaskRepository $repo, EntityManagerInterface $em): Response{
+        $id = $request->getPayload()->get('Id');
+        $task = $repo->find($id);
+
+        if($task == null){
+            throw $this->createNotFoundException("tâche non trouvée");
+        }
+
+        $em->remove($task);
+        $em->flush();
+        return $this->redirectToRoute('task_index');
+    }
+
+
 }
