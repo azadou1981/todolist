@@ -31,6 +31,7 @@ final class CategoryController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $em->persist($category);
             $em->flush();
+                $this->addFlash('success', 'catégorie ajoutée');
             return $this->redirectToRoute('category_index');
         } {
             return $this->render('category/new.html.twig', [
@@ -55,6 +56,7 @@ final class CategoryController extends AbstractController
 
         $em->remove($cat);
         $em->flush();
+        $this->addFlash('success', 'catégorie supprimée');
         return $this->redirectToRoute('category_index');
     }
 

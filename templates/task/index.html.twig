@@ -29,7 +29,7 @@
             <div class="d-flex align-items-start gap-5">
 				<h2>
 					Tâche :
-					{{task.title}}
+					{{task.title}} -- {{task.category.name}}
                     </h2>
                     <form action="{{path('task_delete')}}"
                      method="POST"
